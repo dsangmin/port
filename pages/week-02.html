@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2주차 학습 내용 정리 | 박상민 포트폴리오</title>
+  <meta name="description" content="HTML 표(table)·입력(form) 태그 학습과 함께 &#x27;청소당번 뽑기 웹앱&#x27;을 제작하고 GitHub Pages로 직접 배포한 기록입니다." />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">PS</span>
+      <span>박상민 Portfolio</span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="주요 메뉴">
+      <a href="../index.html#overview">개요</a>
+      <a href="../index.html#projects">핵심 프로젝트</a>
+      <a href="../index.html#gallery">갤러리</a>
+      <a href="../index.html#archive">전체 아카이브</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="테마 전환">🌙</button>
+      <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+  <section class="doc-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <a href="../index.html">홈</a>
+        <span>/</span>
+        <span>핵심 프로젝트</span>
+        <span>/</span>
+        <span>2주차 · 미니 프로젝트</span>
+      </nav>
+      <h1 class="doc-title">2주차 학습 내용 정리</h1>
+      <div class="doc-meta">
+        <span class="card-badge" style="margin:0;">2주차 · 미니 프로젝트</span>
+        <span>예상 읽기 시간 약 7분</span>
+        <span>·</span>
+        <a href="../index.html#archive">← 목록으로 돌아가기</a>
+      </div>
+      <div class="tag-list" style="margin-top:14px; margin-bottom:0;">
+        <span class="tag">HTML/CSS/JS</span><span class="tag">GitHub Pages</span><span class="tag">웹앱 배포</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="doc-layout">
+      <div>
+        <article class="doc-content">
+          <blockquote>
+<p>표(table) 태그와 사용자 입력(form) 태그</p>
+<ul>
+<li>메인실습 : 바이브코딩으로 웹앱 만들고 배포하기<br />
+</li>
+</ul>
+</blockquote>
+<p>→ web ide(codepen)에서 실습</p>
+<p>→ 배포는 github deploy(github pages)</p>
+<hr />
+<p>→ 표 만들기</p>
+<ol>
+<li>table : 표 전체를 감싸는 틀</li>
+<li>tr (table row) : 표의 가로 한 줄(행)</li>
+<li>th (table head) : 제목 칸 (자동 굵게 + 가운데 정렬)</li>
+<li>td (table data) : 실제 내용이 들어가는 칸</li>
+</ol>
+<blockquote>
+<p>표 = tr(행)이 쌓인 것</p>
+<p>행 = th / td(칸)가 나열된 것</p>
+<p>→ 1주차에 배운 “중첩(태그 안의 태그)”이 표에서 제일 잘 보임<br />
+</p>
+<p>colspan : 가로 칸 합치기</p>
+<p>rowspan : 세로 칸 합치기<br />
+</p>
+</blockquote>
+<p>— table 실습 코드</p>
+<div class="code-block-wrap"><button class="copy-code-btn" type="button" aria-label="코드 복사">복사</button><div class="codehilite"><pre><span></span><code><span class="p">&lt;</span><span class="nt">table</span> <span class="na">border</span><span class="o">=</span><span class="s">&quot;1&quot;</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">thead</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>요일<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>구역<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">th</span><span class="p">&gt;</span>당번<span class="p">&lt;/</span><span class="nt">th</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">thead</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">tbody</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>월<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>교실<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>김민준<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">tr</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">td</span> <span class="na">colspan</span><span class="o">=</span><span class="s">&quot;2&quot;</span><span class="p">&gt;</span>화~수 : 복도 + 계단<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+      <span class="p">&lt;</span><span class="nt">td</span><span class="p">&gt;</span>이서연<span class="p">&lt;/</span><span class="nt">td</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">tr</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">tbody</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">table</span><span class="p">&gt;</span>
+</code></pre></div></div>
+
+<hr />
+<p>→ 사용자 입력 받기</p>
+<blockquote>
+<p>form : 입력값을 서버로 보내기 위해 감싸는 태그</p>
+<p>input : 한 줄 입력창 (type에 따라 모양이 완전히 달라짐)</p>
+<p>select + option : 드롭다운 (여러 개 중 하나 선택)</p>
+<p>textarea : 여러 줄 입력창</p>
+<ol>
+<li>type=“text” → 일반 글자 입력창</li>
+<li>type=“password” → ●로 가려지는 창</li>
+<li>type=“number” → 숫자만 입력</li>
+<li>type=“radio” → 여러 개 중 하나만 선택</li>
+<li>type=“checkbox” → 중복 선택</li>
+<li>type=“submit” → 전송 버튼</li>
+</ol>
+<p>radio는 name을 <strong>같게</strong> 줘야 하나의 질문으로 묶여서 하나만 선택됨</p>
+<p>— name을 다르게 주면 각각 따로 선택되어 버림<br />
+</p>
+</blockquote>
+<p>— form 실습 코드</p>
+<div class="code-block-wrap"><button class="copy-code-btn" type="button" aria-label="코드 복사">복사</button><div class="codehilite"><pre><span></span><code><span class="p">&lt;</span><span class="nt">form</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">&quot;name&quot;</span><span class="p">&gt;</span>이름<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;text&quot;</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;name&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;name&quot;</span> <span class="na">placeholder</span><span class="o">=</span><span class="s">&quot;이름을 입력하세요&quot;</span><span class="p">&gt;</span>
+
+  <span class="p">&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">&quot;area&quot;</span><span class="p">&gt;</span>청소 구역<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">select</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;area&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;area&quot;</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;class&quot;</span><span class="p">&gt;</span>교실<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;hall&quot;</span> <span class="na">selected</span><span class="p">&gt;</span>복도<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">option</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;stair&quot;</span><span class="p">&gt;</span>계단<span class="p">&lt;/</span><span class="nt">option</span><span class="p">&gt;</span>
+  <span class="p">&lt;/</span><span class="nt">select</span><span class="p">&gt;</span>
+
+  <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>성별<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;radio&quot;</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;m&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;gender&quot;</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;m&quot;</span><span class="p">&gt;&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">&quot;m&quot;</span><span class="p">&gt;</span>남<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;radio&quot;</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;f&quot;</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;gender&quot;</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;f&quot;</span><span class="p">&gt;&lt;</span><span class="nt">label</span> <span class="na">for</span><span class="o">=</span><span class="s">&quot;f&quot;</span><span class="p">&gt;</span>여<span class="p">&lt;/</span><span class="nt">label</span><span class="p">&gt;</span>
+
+  <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;submit&quot;</span> <span class="na">value</span><span class="o">=</span><span class="s">&quot;제출&quot;</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">form</span><span class="p">&gt;</span>
+</code></pre></div></div>
+
+<hr />
+<h1 id="_1">메인 실습 — 청소당번 뽑기 웹앱 만들고 배포하기</h1>
+<blockquote>
+<p>vibe coding (바이브 코딩)문법을 직접 치는 대신 <strong>ai에게 원하는 걸 말로 설명해서</strong> 코드를 받아내는 방식</p>
+<p>→ 사람이 하는 일 = 프롬프트 쓰기 + 결과 확인하고 고쳐달라고 하기</p>
+<p>→ 프롬프트가 곧 설계도<br />
+</p>
+</blockquote>
+<p>→ 준비물 (전부 무료, 설치 없이 브라우저만)</p>
+<ol>
+<li>제미나이 : 코드 만들어주는 ai</li>
+<li>codepen : 코드 붙여넣고 바로 결과 확인</li>
+<li>github : 파일 올리고 배포(github pages)</li>
+<li>notion : 결과 정리해서 제출</li>
+</ol>
+<hr />
+<h3 id="1">1. 만들 앱 정하기</h3>
+<blockquote>
+<p>청소당번 뽑기 앱</p>
+<p>— 반 학생 이름을 넣으면 오늘의 당번을 랜덤으로 뽑아주는 앱</p>
+<p>— 우리 반에서 매번 누가 당번인지 다투는 게 불편해서 이걸로 정함<br />
+</p>
+</blockquote>
+<h3 id="2">2. 프롬프트 입력</h3>
+<blockquote>
+<p>라이브러리를 뭘 쓸지는 <strong>일부러 말하지 않음</strong></p>
+<p>→ 만들고 싶은 것만 사람 말로 설명<br />
+</p>
+</blockquote>
+<div class="code-block-wrap"><button class="copy-code-btn" type="button" aria-label="코드 복사">복사</button><div class="codehilite"><pre><span></span><code>청소당번 뽑기 웹앱을 만들어 줘.
+반 학생 이름을 넣으면 청소당번을 랜덤으로 뽑아 주는 앱이면 좋겠어.
+HTML 파일 하나로 만들어 줘.
+</code></pre></div></div>
+
+<blockquote>
+<p>지정한 조건은 딱 하나 — “html 파일 하나로”</p>
+<p>— codepen에 붙여넣고 github에 올리려면 파일이 하나여야 편해서<br />
+</p>
+</blockquote>
+<h3 id="3">3. 결과 코드</h3>
+<blockquote>
+<p>ai가 내린 결론 : <strong>외부 라이브러리 안 씀</strong></p>
+<p>— 이 정도 기능에 react 같은 건 과하고, cdn 없이도 파일 하나로 열려야 해서</p>
+<p>— 랜덤 뽑기는 fisher-yates 셔플로 충분</p>
+<p>→ 결과물 = html + css + 순수 javascript 한 장<br />
+</p>
+</blockquote>
+<h3 id="4-codepen">4. codepen에서 확인</h3>
+<p>→ codepen.io/pen 접속 → 새 pen 생성</p>
+<p>→ <code>&lt;style&gt;</code> 안쪽 = css 패널 / <code>&lt;script&gt;</code> 안쪽 = js 패널 / 나머지 = html 패널</p>
+<p>→ 외부 라이브러리가 없으므로 settings에 추가로 등록할 cdn 주소 없음</p>
+<p>→ f12(개발자 도구) → console 에서 빨간 에러 확인 (1주차에 배운 거 여기서 써먹음)</p>
+<blockquote>
+<p>테스트한 것</p>
+<p>— 이름 없이 추가 → 안내문구만 뜨고 추가 안 됨 (o)</p>
+<p>— “김민준, 이서연, 박도윤” 한 번에 입력 → 3명 등록 (o)</p>
+<p>— 명단 5명인데 7명 뽑기 → 차단됨 (o)</p>
+<p>— 2명 뽑기 → 서로 다른 2명 (o)</p>
+<p>— 다시 뽑기 반복 → 매번 조합 달라짐 (o)<br />
+</p>
+<p>고쳐달라고 다시 요청한 것</p>
+<ol>
+<li>처음엔 한 명만 뽑아줌 → 뽑을 인원 수 정할 수 있게</li>
+<li>이름을 한 명씩만 넣을 수 있었음 → 쉼표/줄바꿈으로 한 번에</li>
+<li>새로고침하면 명단 날아감 → 저장되게</li>
+<li>잘못 넣은 이름 못 지움 → 삭제 버튼 추가</li>
+</ol>
+<p>→ <strong>한 번에 완성 안 됨. 확인 → 수정요청 → 재확인의 반복이 실제 바이브코딩</strong><br />
+</p>
+</blockquote>
+<h3 id="5-github-deploy-github-pages">5. github deploy (github pages)로 배포</h3>
+<ol>
+<li>
+<p>코드를 <code>index.html</code> 로 저장</p>
+<blockquote>
+<p>확장자가 .txt 되지 않게 “모든 파일” 형식으로 저장</p>
+<p>파일명은 반드시 index.html (첫 화면으로 인식되는 이름)</p>
+<ol start="2">
+<li>github.com 로그인 → <strong>New repository</strong></li>
+</ol>
+<p>repository name 입력 → <strong>public</strong> 선택 → create</p>
+<ol start="3">
+<li><strong>Add file → Upload files</strong> 로 index.html 드래그 → <strong>Commit changes</strong></li>
+<li><strong>Settings → Pages</strong></li>
+</ol>
+<p>Source : Deploy from a branch</p>
+<p>Branch : main / (root) → Save</p>
+<ol start="5">
+<li>몇 분 뒤 주소 발급</li>
+</ol>
+<p><a href="http://dsangmin.github.io/pinball_cleaner_generater2/" target="_blank" rel="noopener noreferrer">배포된 주소로 바로가기</a></p>
+<ol start="6">
+<li>휴대폰으로 링크 열어서 실제로 되는지 확인</li>
+</ol>
+</blockquote>
+</li>
+</ol>
+<blockquote>
+<p>deploy(배포)란?내 컴퓨터에만 있던 파일을 <strong>항상 켜져 있는 서버에 올려서</strong> 누구나 주소로 접속할 수 있게 만드는 것</p>
+<p>→ 1주차에 배운 client - server 구조에서 내가 드디어 <strong>server 쪽</strong>이 되어본 것<br />
+</p>
+</blockquote>
+<h3 id="6">6. 노션에 게시</h3>
+<p>→ 배포 링크 + 사용한 프롬프트 + 강의 요약/배운점 정리해서 업로드</p>
+<hr />
+<p>오늘의 배운 점</p>
+<ol>
+<li>
+<p>표와 입력 폼의 구조</p>
+<blockquote>
+<p>table &gt; tr &gt; th·td 의 중첩 구조 / colspan·rowspan으로 칸 합치기</p>
+<p>form 안의 input(type에 따라 모양이 달라짐), select+option, radio는 name으로 묶기</p>
+<ol start="2">
+<li>바이브코딩의 핵심은 코딩 실력이 아니라 <strong>원하는 걸 정확히 말하는 능력</strong></li>
+</ol>
+<p>라이브러리를 지정 안 하고 하고 싶은 것만 말했더니 ai가 “이건 라이브러리 필요 없다”는 판단까지 대신 해줌</p>
+<p>→ 기술을 미리 못 박기보다 문제를 정확히 설명하는 쪽이 결과가 좋았음</p>
+<ol start="3">
+<li>ai가 준 코드를 그대로 믿으면 안 됨</li>
+</ol>
+<p>처음 결과물은 한 명만 뽑고 명단도 저장이 안 됐음 → 직접 써봐야 보이는 부족한 점이 있었음</p>
+<ol start="4">
+<li>아이디어 → 실제 링크까지 30분</li>
+</ol>
+<p>codepen(개발) → index.html 저장 → github pages(배포)</p>
+<p>이 흐름을 익혀두면 어떤 아이디어든 같은 방식으로 내놓을 수 있음<br />
+</p>
+</blockquote>
+</li>
+</ol>
+<p>앞으로의 소감</p>
+<blockquote>
+<p>1주차가 웹이 어떻게 생겼는지 “보는” 시간이었다면, 2주차는 직접 “만들어서 남에게 보여주는” 시간이었습니다. 특히 우리 반이 실제로 쓸 수 있는 청소당번 뽑기 앱이 인터넷 주소를 갖게 되어 휴대폰으로도 열리는 걸 확인했을 때가 가장 신기했습니다. 다만 ai가 준 코드를 읽지 못하면 어디를 고쳐 달라고 해야 할지도 모른다는 걸 느껴서, 앞으로 배울 html·css·javascript를 더 열심히 공부해야겠다고 생각했습니다. 감사합니다.<br />
+</p>
+</blockquote>
+        </article>
+        <nav class="doc-nav" aria-label="문서 이동">
+          <a class="doc-nav-card prev" href="week-01.html">
+  <span class="doc-nav-dir">← 이전 문서</span>
+  <span class="doc-nav-title">1주차 학습 내용 정리</span>
+</a>
+          <a class="doc-nav-card next" href="week-03.html">
+  <span class="doc-nav-dir">다음 문서 →</span>
+  <span class="doc-nav-title">3주차 학습 내용 정리</span>
+</a>
+        </nav>
+      </div>
+      <aside class="toc-sidebar" aria-label="목차">
+  <div class="toc-title">On This Page</div>
+  <ul class="toc-list"><li class="toc-l1"><a href="#_1">메인 실습 — 청소당번 뽑기 웹앱 만들고 배포하기</a></li><li class="toc-l3"><a href="#1">1. 만들 앱 정하기</a></li><li class="toc-l3"><a href="#2">2. 프롬프트 입력</a></li><li class="toc-l3"><a href="#3">3. 결과 코드</a></li><li class="toc-l3"><a href="#4-codepen">4. codepen에서 확인</a></li><li class="toc-l3"><a href="#5-github-deploy-github-pages">5. github deploy (github pages)로 배포</a></li><li class="toc-l3"><a href="#6">6. 노션에 게시</a></li></ul>
+</aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div>© 2026 광덕고등학교 20708 박상민 · 공동교육과정(로봇 소프트웨어개발) 디지털 포트폴리오</div>
+    <div>Static Site · WebP Optimized · GitHub Pages Ready</div>
+  </div>
+</footer>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

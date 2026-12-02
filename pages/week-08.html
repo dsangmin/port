@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8주차 학습 내용 정리 | 박상민 포트폴리오</title>
+  <meta name="description" content="모둠 편성 웹앱을 구현하고 가상 학생 24명 테스트, 무작위 편성 비교, 수동 수정 및 오류 처리를 검증했습니다." />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">PS</span>
+      <span>박상민 Portfolio</span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="주요 메뉴">
+      <a href="../index.html#overview">개요</a>
+      <a href="../index.html#projects">핵심 프로젝트</a>
+      <a href="../index.html#gallery">갤러리</a>
+      <a href="../index.html#archive">전체 아카이브</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="테마 전환">🌙</button>
+      <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+  <section class="doc-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <a href="../index.html">홈</a>
+        <span>/</span>
+        <span>주차별 학습</span>
+        <span>/</span>
+        <span>8주차</span>
+      </nav>
+      <h1 class="doc-title">8주차 학습 내용 정리</h1>
+      <div class="doc-meta">
+        <span class="card-badge" style="margin:0;">8주차</span>
+        <span>예상 읽기 시간 약 1분</span>
+        <span>·</span>
+        <a href="../index.html#archive">← 목록으로 돌아가기</a>
+      </div>
+      <div class="tag-list" style="margin-top:14px; margin-bottom:0;">
+        <span class="tag">알고리즘 구현</span><span class="tag">검증 테스트</span><span class="tag">웹앱</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="doc-layout no-toc">
+      <div>
+        <article class="doc-content">
+          <p>8주차에는 7주차에 기획한 내용을 바탕으로 모둠이라는 웹앱을 구현하고 기능을 검증하였다. 학생 명단과 희망 역할, 이전 담당 역할을 입력하면 조건에 따라 팀과 역할을 자동으로 배분하도록 만들었다. 성적 균형과 강점 과목 분산을 선택할 수 있는 고급 설정도 추가하였다. 또한 배분 결과를 무작위 편성과 비교하고, 학생의 팀이나 역할을 직접 수정할 수 있도록 구현하였다. 이후 가상 학생 24명을 이용해 팀별 인원 차이와 중복 배정 여부를 확인하고, 잘못된 입력에 대한 오류 처리도 점검하였다.</p>
+<p>느낀 점</p>
+<p>앱을 구현하면서 여러 조건을 동시에 만족시키는 것이 생각보다 복잡하다는 것을 느꼈다. 처음에는 희망 역할을 최대한 반영하면 좋은 결과가 나올 것이라고 생각했지만, 실제로는 팀별 인원과 이전 역할 경험까지 고려해야 해서 예상과 다른 결과가 나오기도 하였다. 이 과정에서 하나의 조건만 만족시키는 것보다 여러 조건 사이의 균형을 맞추는 것이 중요하다는 점을 알게 되었다. 또한 프로그램이 정상적으로 작동하는지 확인하는 것뿐만 아니라 실제 사용자가 결과를 이해하고 수정할 수 있도록 만드는 것도 중요하다고 느꼈다. 앞으로는 실제 학생들의 의견을 받아 앱의 편의성과 배분 기준을 개선해 보고 싶다.</p>
+        </article>
+        <nav class="doc-nav" aria-label="문서 이동">
+          <a class="doc-nav-card prev" href="week-07.html">
+  <span class="doc-nav-dir">← 이전 문서</span>
+  <span class="doc-nav-title">7주차 학습 내용 정리</span>
+</a>
+          <a class="doc-nav-card next" href="eval-01-team-builder.html">
+  <span class="doc-nav-dir">다음 문서 →</span>
+  <span class="doc-nav-title">1차 수행평가 (7, 8주차) — 공정한 모둠 편성 웹앱</span>
+</a>
+        </nav>
+      </div>
+      
+    </div>
+  </main>
+
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div>© 2026 광덕고등학교 20708 박상민 · 공동교육과정(로봇 소프트웨어개발) 디지털 포트폴리오</div>
+    <div>Static Site · WebP Optimized · GitHub Pages Ready</div>
+  </div>
+</footer>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

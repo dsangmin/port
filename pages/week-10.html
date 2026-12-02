@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10주차 학습 내용 정리 | 박상민 포트폴리오</title>
+  <meta name="description" content="펼친 손(시작/재개)·주먹(일시정지) 제스처 매핑, 인식 확률·유지 시간 기반 오작동 방지 로직 및 마이크로비트 LED 연동을 구현했습니다." />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">PS</span>
+      <span>박상민 Portfolio</span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="주요 메뉴">
+      <a href="../index.html#overview">개요</a>
+      <a href="../index.html#projects">핵심 프로젝트</a>
+      <a href="../index.html#gallery">갤러리</a>
+      <a href="../index.html#archive">전체 아카이브</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="테마 전환">🌙</button>
+      <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+  <section class="doc-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <a href="../index.html">홈</a>
+        <span>/</span>
+        <span>주차별 학습</span>
+        <span>/</span>
+        <span>10주차</span>
+      </nav>
+      <h1 class="doc-title">10주차 학습 내용 정리</h1>
+      <div class="doc-meta">
+        <span class="card-badge" style="margin:0;">10주차</span>
+        <span>예상 읽기 시간 약 1분</span>
+        <span>·</span>
+        <a href="../index.html#archive">← 목록으로 돌아가기</a>
+      </div>
+      <div class="tag-list" style="margin-top:14px; margin-bottom:0;">
+        <span class="tag">제스처 인식</span><span class="tag">오작동 방지</span><span class="tag">micro:bit</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="doc-layout no-toc">
+      <div>
+        <article class="doc-content">
+          <p>이번 주에는 손동작 타이머 아이디어를 바탕으로 구체적인 기능과 작동 방식을 정하고, 캔바의 기획·실행·평가 부분을 이어서 작성했다. 펼친 손은 시작과 재개, 주먹은 일시정지에 연결하고, 마이크로비트 LED로 타이머 상태를 표시하도록 계획했다. 이를 바탕으로 시간 설정, 완료 기록, AI 모델 연결 기능이 있는 웹앱과 마이크로비트 코드를 제작했다. 오작동을 줄이기 위해 인식 확률과 동작 유지 시간을 확인하도록 했으며, 자동 검사와 시험용 모델로 웹앱 기능을 검증했다. 실제 손동작 인식률과 마이크로비트 작동은 추가 확인이 필요한 부분으로 구분해 정리했다.</p>
+<p><strong>소감</strong></p>
+<p>아이디어를 구체화하면서 단순히 손동작을 인식하는 것 외에도 생각할 부분이 많다는 것을 느꼈다. 평소 움직임을 명령으로 잘못 인식하거나 같은 명령이 계속 실행될 수도 있어서, 이런 상황을 막는 조건이 필요했다. 또 프로그램이 시험용 입력으로 작동하는 것과 실제 사용 환경에서 잘 작동하는 것은 다르다는 점을 알게 됐다. 처음 떠올린 아이디어가 화면과 기능으로 만들어지는 과정이 흥미로웠고, 앞으로 실제 모델과 장치를 연결해 부족한 점을 확인하고 개선해 보고 싶다.</p>
+        </article>
+        <nav class="doc-nav" aria-label="문서 이동">
+          <a class="doc-nav-card prev" href="week-09.html">
+  <span class="doc-nav-dir">← 이전 문서</span>
+  <span class="doc-nav-title">9주차 학습 내용 정리</span>
+</a>
+          <a class="doc-nav-card next" href="week-11.html">
+  <span class="doc-nav-dir">다음 문서 →</span>
+  <span class="doc-nav-title">11주차 학습 내용 정리</span>
+</a>
+        </nav>
+      </div>
+      
+    </div>
+  </main>
+
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div>© 2026 광덕고등학교 20708 박상민 · 공동교육과정(로봇 소프트웨어개발) 디지털 포트폴리오</div>
+    <div>Static Site · WebP Optimized · GitHub Pages Ready</div>
+  </div>
+</footer>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

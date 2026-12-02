@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4주차 학습 내용 정리 | 박상민 포트폴리오</title>
+  <meta name="description" content="CSS Flexbox 레이아웃과 Open API 연동 원리를 학습하고, NEIS API 기반 &#x27;광덕고 급식 정보 웹앱&#x27;을 구현·배포했습니다." />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">PS</span>
+      <span>박상민 Portfolio</span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="주요 메뉴">
+      <a href="../index.html#overview">개요</a>
+      <a href="../index.html#projects">핵심 프로젝트</a>
+      <a href="../index.html#gallery">갤러리</a>
+      <a href="../index.html#archive">전체 아카이브</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="테마 전환">🌙</button>
+      <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+  <section class="doc-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <a href="../index.html">홈</a>
+        <span>/</span>
+        <span>핵심 프로젝트</span>
+        <span>/</span>
+        <span>4주차 · API 프로젝트</span>
+      </nav>
+      <h1 class="doc-title">4주차 학습 내용 정리</h1>
+      <div class="doc-meta">
+        <span class="card-badge" style="margin:0;">4주차 · API 프로젝트</span>
+        <span>예상 읽기 시간 약 26분</span>
+        <span>·</span>
+        <a href="../index.html#archive">← 목록으로 돌아가기</a>
+      </div>
+      <div class="tag-list" style="margin-top:14px; margin-bottom:0;">
+        <span class="tag">NEIS Open API</span><span class="tag">Flexbox</span><span class="tag">XML/JSON</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="doc-layout">
+      <div>
+        <article class="doc-content">
+          <blockquote>
+<p>주제 - api 배우기<br />
+</p>
+</blockquote>
+<p>프롬프트 ——</p>
+<blockquote>
+<p>급식정보를 제공하는 웹앱을 만들려고 함</p>
+<ul>
+<li>흑미밥</li>
+<li>카레라이스</li>
+<li>배추김치</li>
+<li>요구르트</li>
+<li>치킨너겟</li>
+</ul>
+<p>메뉴가 소개될 수 있도록 제작바람<br />
+오늘날짜는 9월 9일<br />
+html css js 하나로 만들어주세요<br />
+</p>
+</blockquote>
+<div class="code-block-wrap"><button class="copy-code-btn" type="button" aria-label="코드 복사">복사</button><div class="codehilite"><pre><span></span><code><span class="cp">&lt;!DOCTYPE html&gt;</span>
+<span class="p">&lt;</span><span class="nt">html</span> <span class="na">lang</span><span class="o">=</span><span class="s">&quot;ko&quot;</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">charset</span><span class="o">=</span><span class="s">&quot;UTF-8&quot;</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;viewport&quot;</span> <span class="na">content</span><span class="o">=</span><span class="s">&quot;width=device-width, initial-scale=1.0&quot;</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>오늘의 급식<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">        </span><span class="c">/* 기본 스타일 초기화 */</span>
+<span class="w">        </span><span class="nt">body</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">font-family</span><span class="p">:</span><span class="w"> </span><span class="s1">&#39;Pretendard&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;Malgun Gothic&#39;</span><span class="p">,</span><span class="w"> </span><span class="kc">sans-serif</span><span class="p">;</span>
+<span class="w">            </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#f0f4f8</span><span class="p">;</span>
+<span class="w">            </span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">            </span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">flex</span><span class="p">;</span>
+<span class="w">            </span><span class="k">justify-content</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span>
+<span class="w">            </span><span class="k">align-items</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span>
+<span class="w">            </span><span class="k">min-height</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="kt">vh</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="c">/* 앱 컨테이너 */</span>
+<span class="w">        </span><span class="p">.</span><span class="nc">app-container</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="mh">#ffffff</span><span class="p">;</span>
+<span class="w">            </span><span class="k">width</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="kt">%</span><span class="p">;</span>
+<span class="w">            </span><span class="k">max-width</span><span class="p">:</span><span class="w"> </span><span class="mi">380</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">            </span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="mi">24</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">            </span><span class="k">box-shadow</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="w"> </span><span class="mi">30</span><span class="kt">px</span><span class="w"> </span><span class="nb">rgba</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.08</span><span class="p">);</span>
+<span class="w">            </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="kt">px</span><span class="w"> </span><span class="mi">20</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">            </span><span class="k">box-sizing</span><span class="p">:</span><span class="w"> </span><span class="kc">border-box</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="c">/* 상단 헤더 영역 */</span>
+<span class="w">        </span><span class="p">.</span><span class="nc">header</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">text-align</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span>
+<span class="w">            </span><span class="k">padding-bottom</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">            </span><span class="k">border-bottom</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="kt">px</span><span class="w"> </span><span class="kc">dashed</span><span class="w"> </span><span class="mh">#e2e8f0</span><span class="p">;</span>
+<span class="w">            </span><span class="k">margin-bottom</span><span class="p">:</span><span class="w"> </span><span class="mi">25</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="p">.</span><span class="nc">header</span><span class="w"> </span><span class="nt">h1</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">            </span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">24</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">            </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#2d3748</span><span class="p">;</span>
+<span class="w">            </span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">700</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="p">.</span><span class="nc">date-badge</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">inline-block</span><span class="p">;</span>
+<span class="w">            </span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="mh">#4299e1</span><span class="p">;</span>
+<span class="w">            </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">white</span><span class="p">;</span>
+<span class="w">            </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">6</span><span class="kt">px</span><span class="w"> </span><span class="mi">16</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">            </span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">            </span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">15</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">            </span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="kc">bold</span><span class="p">;</span>
+<span class="w">            </span><span class="k">margin-top</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">            </span><span class="k">box-shadow</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">4</span><span class="kt">px</span><span class="w"> </span><span class="mi">6</span><span class="kt">px</span><span class="w"> </span><span class="nb">rgba</span><span class="p">(</span><span class="mi">66</span><span class="p">,</span><span class="w"> </span><span class="mi">153</span><span class="p">,</span><span class="w"> </span><span class="mi">225</span><span class="p">,</span><span class="w"> </span><span class="mf">0.2</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="c">/* 메뉴 리스트 */</span>
+<span class="w">        </span><span class="p">.</span><span class="nc">menu-list</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">list-style</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span>
+<span class="w">            </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">            </span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="p">.</span><span class="nc">menu-item</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">flex</span><span class="p">;</span>
+<span class="w">            </span><span class="k">align-items</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span>
+<span class="w">            </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">            </span><span class="k">margin-bottom</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">            </span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="mh">#f8fafc</span><span class="p">;</span>
+<span class="w">            </span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">            </span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="mh">#edf2f7</span><span class="p">;</span>
+<span class="w">            </span><span class="k">transition</span><span class="p">:</span><span class="w"> </span><span class="kc">all</span><span class="w"> </span><span class="mf">0.2</span><span class="kt">s</span><span class="w"> </span><span class="kc">ease</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="c">/* 호버 애니메이션 효과 */</span>
+<span class="w">        </span><span class="p">.</span><span class="nc">menu-item</span><span class="p">:</span><span class="nd">hover</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">transform</span><span class="p">:</span><span class="w"> </span><span class="nb">translateY</span><span class="p">(</span><span class="mi">-2</span><span class="kt">px</span><span class="p">);</span>
+<span class="w">            </span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="mh">#ebf8ff</span><span class="p">;</span>
+<span class="w">            </span><span class="k">border-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#bee3f8</span><span class="p">;</span>
+<span class="w">            </span><span class="k">box-shadow</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">4</span><span class="kt">px</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="w"> </span><span class="nb">rgba</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.05</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="p">.</span><span class="nc">menu-icon</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">28</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">            </span><span class="k">margin-right</span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">            </span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="kc">white</span><span class="p">;</span>
+<span class="w">            </span><span class="k">width</span><span class="p">:</span><span class="w"> </span><span class="mi">50</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">            </span><span class="k">height</span><span class="p">:</span><span class="w"> </span><span class="mi">50</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">            </span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">flex</span><span class="p">;</span>
+<span class="w">            </span><span class="k">justify-content</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span>
+<span class="w">            </span><span class="k">align-items</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span>
+<span class="w">            </span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="mi">50</span><span class="kt">%</span><span class="p">;</span>
+<span class="w">            </span><span class="k">box-shadow</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">2</span><span class="kt">px</span><span class="w"> </span><span class="mi">5</span><span class="kt">px</span><span class="w"> </span><span class="nb">rgba</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mf">0.05</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="p">.</span><span class="nc">menu-name</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">17</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">            </span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="mi">600</span><span class="p">;</span>
+<span class="w">            </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#4a5568</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+
+    <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;app-container&quot;</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;header&quot;</span><span class="p">&gt;</span>
+            <span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>🍱 오늘의 급식<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+            <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;date-badge&quot;</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;date-display&quot;</span><span class="p">&gt;</span>9월 9일 (수)<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+        <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">ul</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;menu-list&quot;</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;menu-list&quot;</span><span class="p">&gt;</span>
+            <span class="cm">&lt;!-- 자바스크립트를 통해 메뉴가 여기에 추가됩니다 --&gt;</span>
+        <span class="p">&lt;/</span><span class="nt">ul</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+
+    <span class="p">&lt;</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="w">        </span><span class="c1">// 1. 메뉴 데이터 배열</span>
+<span class="w">        </span><span class="kd">const</span><span class="w"> </span><span class="nx">menuData</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;흑미밥&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">icon</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;🍚&quot;</span><span class="w"> </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;카레라이스&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">icon</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;🍛&quot;</span><span class="w"> </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;치킨너겟&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">icon</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;🍗&quot;</span><span class="w"> </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;배추김치&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">icon</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;🥬&quot;</span><span class="w"> </span><span class="p">},</span>
+<span class="w">            </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;요구르트&quot;</span><span class="p">,</span><span class="w"> </span><span class="nx">icon</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;🥛&quot;</span><span class="w"> </span><span class="p">}</span>
+<span class="w">        </span><span class="p">];</span>
+
+<span class="w">        </span><span class="c1">// 2. DOM 요소 선택</span>
+<span class="w">        </span><span class="kd">const</span><span class="w"> </span><span class="nx">menuListElement</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">&#39;menu-list&#39;</span><span class="p">);</span>
+
+<span class="w">        </span><span class="c1">// 3. 데이터를 순회하며 HTML 요소 동적 생성</span>
+<span class="w">        </span><span class="nx">menuData</span><span class="p">.</span><span class="nx">forEach</span><span class="p">(</span><span class="nx">item</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">const</span><span class="w"> </span><span class="nx">li</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">createElement</span><span class="p">(</span><span class="s1">&#39;li&#39;</span><span class="p">);</span>
+<span class="w">            </span><span class="nx">li</span><span class="p">.</span><span class="nx">className</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;menu-item&#39;</span><span class="p">;</span>
+
+<span class="w">            </span><span class="nx">li</span><span class="p">.</span><span class="nx">innerHTML</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sb">`</span>
+<span class="sb">                &lt;div class=&quot;menu-icon&quot;&gt;</span><span class="si">${</span><span class="nx">item</span><span class="p">.</span><span class="nx">icon</span><span class="si">}</span><span class="sb">&lt;/div&gt;</span>
+<span class="sb">                &lt;div class=&quot;menu-name&quot;&gt;</span><span class="si">${</span><span class="nx">item</span><span class="p">.</span><span class="nx">name</span><span class="si">}</span><span class="sb">&lt;/div&gt;</span>
+<span class="sb">            `</span><span class="p">;</span>
+
+<span class="w">            </span><span class="nx">menuListElement</span><span class="p">.</span><span class="nx">appendChild</span><span class="p">(</span><span class="nx">li</span><span class="p">);</span>
+<span class="w">        </span><span class="p">});</span>
+<span class="w">    </span><span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+
+<span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+</code></pre></div></div>
+
+<hr />
+<blockquote>
+<p><a href="https://open.neis.go.kr/hub/mealServiceDietInfo?ATPT_OFCDC_SC_CODE=J10&amp;SD_SCHUL_CODE=7530934&amp;MLSV_YMD=20260909" target="_blank" rel="noopener noreferrer">https://open.neis.go.kr/hub/mealServiceDietInfo?ATPT_OFCDC_SC_CODE=J10&amp;SD_SCHUL_CODE=7530934&amp;MLSV_YMD=20260909</a><br />
+위 apiURL을 참고해서, 광덕고등학교 급식정보제공 웹앱을 만들어주세요</p>
+<ol>
+<li>별도 apiKey는 필요업소 apiURL만 참고하면 됩니다.</li>
+<li>이용자가 원하는 날을 지정하면 해당날짜에 급식정보가 제공되게 해주세요</li>
+<li>XML 파싱하게 해주세요</li>
+<li>html css js 하나로 만들어주세요</li>
+</ol>
+</blockquote>
+<div class="code-block-wrap"><button class="copy-code-btn" type="button" aria-label="코드 복사">복사</button><div class="codehilite"><pre><span></span><code><span class="cp">&lt;!DOCTYPE html&gt;</span>
+<span class="p">&lt;</span><span class="nt">html</span> <span class="na">lang</span><span class="o">=</span><span class="s">&quot;ko&quot;</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">charset</span><span class="o">=</span><span class="s">&quot;UTF-8&quot;</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;viewport&quot;</span> <span class="na">content</span><span class="o">=</span><span class="s">&quot;width=device-width, initial-scale=1.0&quot;</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>광덕고등학교 급식 정보<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="w">        </span><span class="p">:</span><span class="nd">root</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nv">--primary-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#4A90E2</span><span class="p">;</span>
+<span class="w">            </span><span class="nv">--bg-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#F5F7FA</span><span class="p">;</span>
+<span class="w">            </span><span class="nv">--card-bg</span><span class="p">:</span><span class="w"> </span><span class="mh">#FFFFFF</span><span class="p">;</span>
+<span class="w">            </span><span class="nv">--text-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#333333</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="nt">body</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">font-family</span><span class="p">:</span><span class="w"> </span><span class="s1">&#39;Pretendard&#39;</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="n">apple-system</span><span class="p">,</span><span class="w"> </span><span class="n">BlinkMacSystemFont</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;Segoe UI&#39;</span><span class="p">,</span><span class="w"> </span><span class="n">Roboto</span><span class="p">,</span><span class="w"> </span><span class="n">Helvetica</span><span class="p">,</span><span class="w"> </span><span class="n">Arial</span><span class="p">,</span><span class="w"> </span><span class="kc">sans-serif</span><span class="p">;</span>
+<span class="w">            </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--bg-color</span><span class="p">);</span>
+<span class="w">            </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--text-color</span><span class="p">);</span>
+<span class="w">            </span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">            </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">            </span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">flex</span><span class="p">;</span>
+<span class="w">            </span><span class="k">justify-content</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="p">.</span><span class="nc">container</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">max-width</span><span class="p">:</span><span class="w"> </span><span class="mi">500</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">            </span><span class="k">width</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="kt">%</span><span class="p">;</span>
+<span class="w">            </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--card-bg</span><span class="p">);</span>
+<span class="w">            </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">            </span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">            </span><span class="k">box-shadow</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">4</span><span class="kt">px</span><span class="w"> </span><span class="mi">6</span><span class="kt">px</span><span class="w"> </span><span class="nb">rgba</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mf">0.1</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="nt">h1</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">text-align</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span>
+<span class="w">            </span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mf">1.5</span><span class="kt">rem</span><span class="p">;</span>
+<span class="w">            </span><span class="k">margin-top</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="err">요청하신</span><span class="w"> </span><span class="err">조건에</span><span class="w"> </span><span class="err">맞추어</span><span class="w"> </span><span class="err">광덕고등학교의</span><span class="w"> </span><span class="err">급식</span><span class="w"> </span><span class="err">정보를</span><span class="w"> </span><span class="err">조회할</span><span class="w"> </span><span class="err">수</span><span class="w"> </span><span class="err">있는</span><span class="w"> </span><span class="err">단일</span><span class="w"> </span><span class="err">파일(HTML</span><span class="w"> </span><span class="err">+</span><span class="w"> </span><span class="err">CSS</span><span class="w"> </span><span class="err">+</span><span class="w"> </span><span class="err">JS)</span><span class="w"> </span><span class="err">웹앱</span><span class="w"> </span><span class="err">코드를</span><span class="w"> </span><span class="err">작성했습니다.</span><span class="w"> </span>
+
+<span class="err">제공해주신</span><span class="w"> </span><span class="err">API</span><span class="w"> </span><span class="err">URL</span><span class="w"> </span><span class="err">구조를</span><span class="w"> </span><span class="err">바탕으로,</span><span class="w"> </span><span class="err">사용자가</span><span class="w"> </span><span class="err">날짜를</span><span class="w"> </span><span class="err">선택하면</span><span class="w"> </span><span class="err">해당</span><span class="w"> </span><span class="err">날짜(YYYYMMDD</span><span class="w"> </span><span class="err">형식)로</span><span class="w"> </span><span class="err">API를</span><span class="w"> </span><span class="err">호출하고</span><span class="w"> </span><span class="err">반환된</span><span class="w"> </span><span class="err">XML</span><span class="w"> </span><span class="err">데이터를</span><span class="w"> </span><span class="err">파싱하여</span><span class="w"> </span><span class="err">화면에</span><span class="w"> </span><span class="err">보여줍니다.</span>
+
+<span class="err">아래</span><span class="w"> </span><span class="err">코드를</span><span class="w"> </span><span class="err">복사하여</span><span class="w"> </span><span class="err">`index.html`</span><span class="w"> </span><span class="err">등의</span><span class="w"> </span><span class="err">이름으로</span><span class="w"> </span><span class="err">저장한</span><span class="w"> </span><span class="err">후</span><span class="w"> </span><span class="err">웹</span><span class="w"> </span><span class="err">브라우저에서</span><span class="w"> </span><span class="err">실행하시면</span><span class="w"> </span><span class="err">됩니다.</span>
+
+<span class="err">```html</span>
+<span class="err">&lt;!DOCTYPE</span><span class="w"> </span><span class="err">html&gt;</span>
+<span class="err">&lt;html</span><span class="w"> </span><span class="err">lang=&quot;ko&quot;&gt;</span>
+<span class="err">&lt;head&gt;</span>
+<span class="w">    </span><span class="err">&lt;meta</span><span class="w"> </span><span class="err">charset=&quot;UTF-8&quot;&gt;</span>
+<span class="w">    </span><span class="err">&lt;meta</span><span class="w"> </span><span class="err">name=&quot;viewport&quot;</span><span class="w"> </span><span class="err">content=&quot;width=device-width,</span><span class="w"> </span><span class="err">initial-scale=1.0&quot;&gt;</span>
+<span class="w">    </span><span class="err">&lt;title&gt;광덕고등학교</span><span class="w"> </span><span class="err">급식</span><span class="w"> </span><span class="err">정보&lt;/title&gt;</span>
+<span class="w">    </span><span class="err">&lt;style&gt;</span>
+<span class="w">        </span><span class="err">:root</span><span class="w"> </span><span class="err">{</span>
+<span class="w">            </span><span class="nv">--primary-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#4CAF50</span><span class="p">;</span>
+<span class="w">            </span><span class="nv">--bg-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#f4f7f6</span><span class="p">;</span>
+<span class="w">            </span><span class="nv">--text-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#333</span><span class="p">;</span>
+<span class="w">            </span><span class="nv">--card-bg</span><span class="p">:</span><span class="w"> </span><span class="mh">#ffffff</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="nt">body</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">font-family</span><span class="p">:</span><span class="w"> </span><span class="s1">&#39;Pretendard&#39;</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="n">apple-system</span><span class="p">,</span><span class="w"> </span><span class="n">BlinkMacSystemFont</span><span class="p">,</span><span class="w"> </span><span class="n">system-ui</span><span class="p">,</span><span class="w"> </span><span class="n">Roboto</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;Helvetica Neue&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;Segoe UI&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;Apple SD Gothic Neo&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;Noto Sans KR&#39;</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;Malgun Gothic&#39;</span><span class="p">,</span><span class="w"> </span><span class="kc">sans-serif</span><span class="p">;</span>
+<span class="w">            </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--bg-color</span><span class="p">);</span>
+<span class="w">            </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--text-color</span><span class="p">);</span>
+<span class="w">            </span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">flex</span><span class="p">;</span>
+<span class="w">            </span><span class="k">justify-content</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span>
+<span class="w">            </span><span class="k">align-items</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span>
+<span class="w">            </span><span class="k">min-height</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="kt">vh</span><span class="p">;</span>
+<span class="w">            </span><span class="k">margin</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">            </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">            </span><span class="k">box-sizing</span><span class="p">:</span><span class="w"> </span><span class="kc">border-box</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="p">.</span><span class="nc">container</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--card-bg</span><span class="p">);</span>
+<span class="w">            </span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="mi">16</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">            </span><span class="k">box-shadow</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="w"> </span><span class="mi">30</span><span class="kt">px</span><span class="w"> </span><span class="nb">rgba</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">,</span><span class="mf">0.05</span><span class="p">);</span>
+<span class="w">            </span><span class="k">width</span><span class="p">:</span><span class="w"> </span><span class="mi">100</span><span class="kt">%</span><span class="p">;</span>
+<span class="w">            </span><span class="k">max-width</span><span class="p">:</span><span class="w"> </span><span class="mi">400</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">            </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">30</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">            </span><span class="k">text-align</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="nt">h1</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mf">1.5</span><span class="kt">rem</span><span class="p">;</span>
+<span class="w">            </span><span class="k">margin-bottom</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">            </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--primary-color</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="p">.</span><span class="nc">date-picker</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">flex</span><span class="p">;</span>
+<span class="w">            </span><span class="k">flex-direction</span><span class="p">:</span><span class="w"> </span><span class="kc">column</span><span class="p">;</span>
+<span class="w">            </span><span class="k">gap</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">            </span><span class="k">margin-bottom</span><span class="p">:</span><span class="w"> </span><span class="mi">25</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="nt">input</span><span class="o">[</span><span class="nt">type</span><span class="o">=</span><span class="s2">&quot;date&quot;</span><span class="o">]</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">            </span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="mh">#ddd</span><span class="p">;</span>
+<span class="w">            </span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">            </span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">rem</span><span class="p">;</span>
+<span class="w">            </span><span class="k">outline</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span>
+<span class="w">            </span><span class="k">transition</span><span class="p">:</span><span class="w"> </span><span class="k">border-color</span><span class="w"> </span><span class="mf">0.2</span><span class="kt">s</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="nt">input</span><span class="o">[</span><span class="nt">type</span><span class="o">=</span><span class="s2">&quot;date&quot;</span><span class="o">]</span><span class="p">:</span><span class="nd">focus</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">border-color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--primary-color</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="nt">button</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--primary-color</span><span class="p">);</span>
+<span class="w">            </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="kc">white</span><span class="p">;</span>
+<span class="w">            </span><span class="k">border</span><span class="p">:</span><span class="w"> </span><span class="kc">none</span><span class="p">;</span>
+<span class="w">            </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">12</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">            </span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">            </span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="kt">rem</span><span class="p">;</span>
+<span class="w">            </span><span class="k">cursor</span><span class="p">:</span><span class="w"> </span><span class="kc">pointer</span><span class="p">;</span>
+<span class="w">            </span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="kc">bold</span><span class="p">;</span>
+<span class="w">            </span><span class="k">transition</span><span class="p">:</span><span class="w"> </span><span class="k">background-color</span><span class="w"> </span><span class="mf">0.2</span><span class="kt">s</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="nt">button</span><span class="p">:</span><span class="nd">hover</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#45a049</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="p">.</span><span class="nc">meal-result</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">text-align</span><span class="p">:</span><span class="w"> </span><span class="kc">left</span><span class="p">;</span>
+<span class="w">            </span><span class="k">background</span><span class="p">:</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--bg-color</span><span class="p">);</span>
+<span class="w">            </span><span class="k">border-radius</span><span class="p">:</span><span class="w"> </span><span class="mi">8</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">            </span><span class="k">padding</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">            </span><span class="k">min-height</span><span class="p">:</span><span class="w"> </span><span class="mi">150</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="p">.</span><span class="nc">meal-type</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">font-weight</span><span class="p">:</span><span class="w"> </span><span class="kc">bold</span><span class="p">;</span>
+<span class="w">            </span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mf">1.1</span><span class="kt">rem</span><span class="p">;</span>
+<span class="w">            </span><span class="k">margin-bottom</span><span class="p">:</span><span class="w"> </span><span class="mi">15</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">            </span><span class="k">padding-bottom</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">            </span><span class="k">border-bottom</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="kt">px</span><span class="w"> </span><span class="kc">solid</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nv">--primary-color</span><span class="p">);</span>
+<span class="w">            </span><span class="k">display</span><span class="p">:</span><span class="w"> </span><span class="kc">inline-block</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="p">.</span><span class="nc">meal-items</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">line-height</span><span class="p">:</span><span class="w"> </span><span class="mf">1.8</span><span class="p">;</span>
+<span class="w">            </span><span class="k">font-size</span><span class="p">:</span><span class="w"> </span><span class="mf">0.95</span><span class="kt">rem</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="p">.</span><span class="nc">loading</span><span class="o">,</span><span class="w"> </span><span class="p">.</span><span class="nc">error</span><span class="o">,</span><span class="w"> </span><span class="p">.</span><span class="nc">no-data</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">text-align</span><span class="p">:</span><span class="w"> </span><span class="kc">center</span><span class="p">;</span>
+<span class="w">            </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#666</span><span class="p">;</span>
+<span class="w">            </span><span class="k">margin-top</span><span class="p">:</span><span class="w"> </span><span class="mi">50</span><span class="kt">px</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+
+<span class="w">        </span><span class="p">.</span><span class="nc">error</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">color</span><span class="p">:</span><span class="w"> </span><span class="mh">#e53935</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+<span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+
+    <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;container&quot;</span><span class="p">&gt;</span>
+        <span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>광덕고등학교 급식 정보<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span>
+
+        <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;date-picker&quot;</span><span class="p">&gt;</span>
+            <span class="p">&lt;</span><span class="nt">input</span> <span class="na">type</span><span class="o">=</span><span class="s">&quot;date&quot;</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;dateInput&quot;</span><span class="p">&gt;</span>
+            <span class="p">&lt;</span><span class="nt">button</span> <span class="na">onclick</span><span class="o">=</span><span class="s">&quot;fetchMealInfo()&quot;</span><span class="p">&gt;</span>급식 조회하기<span class="p">&lt;/</span><span class="nt">button</span><span class="p">&gt;</span>
+        <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+
+        <span class="p">&lt;</span><span class="nt">div</span> <span class="na">id</span><span class="o">=</span><span class="s">&quot;resultArea&quot;</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;meal-result&quot;</span><span class="p">&gt;</span>
+            <span class="p">&lt;</span><span class="nt">div</span> <span class="na">class</span><span class="o">=</span><span class="s">&quot;no-data&quot;</span><span class="p">&gt;</span>날짜를 선택하고 조회 버튼을 눌러주세요.<span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+        <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+    <span class="p">&lt;/</span><span class="nt">div</span><span class="p">&gt;</span>
+
+    <span class="p">&lt;</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="w">        </span><span class="c1">// 오늘 날짜로 기본 세팅</span>
+<span class="w">        </span><span class="nb">window</span><span class="p">.</span><span class="nx">onload</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">function</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">const</span><span class="w"> </span><span class="nx">today</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nb">Date</span><span class="p">();</span>
+<span class="w">            </span><span class="kd">const</span><span class="w"> </span><span class="nx">year</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">today</span><span class="p">.</span><span class="nx">getFullYear</span><span class="p">();</span>
+<span class="w">            </span><span class="kd">const</span><span class="w"> </span><span class="nx">month</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">String</span><span class="p">(</span><span class="nx">today</span><span class="p">.</span><span class="nx">getMonth</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span><span class="p">).</span><span class="nx">padStart</span><span class="p">(</span><span class="mf">2</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;0&#39;</span><span class="p">);</span>
+<span class="w">            </span><span class="kd">const</span><span class="w"> </span><span class="nx">day</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">String</span><span class="p">(</span><span class="nx">today</span><span class="p">.</span><span class="nx">getDate</span><span class="p">()).</span><span class="nx">padStart</span><span class="p">(</span><span class="mf">2</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;0&#39;</span><span class="p">);</span>
+<span class="w">            </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">&#39;dateInput&#39;</span><span class="p">).</span><span class="nx">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sb">`</span><span class="si">${</span><span class="nx">year</span><span class="si">}</span><span class="sb">-</span><span class="si">${</span><span class="nx">month</span><span class="si">}</span><span class="sb">-</span><span class="si">${</span><span class="nx">day</span><span class="si">}</span><span class="sb">`</span><span class="p">;</span>
+<span class="w">        </span><span class="p">};</span>
+
+<span class="w">        </span><span class="kd">function</span><span class="w"> </span><span class="nx">fetchMealInfo</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">const</span><span class="w"> </span><span class="nx">dateValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">&#39;dateInput&#39;</span><span class="p">).</span><span class="nx">value</span><span class="p">;</span>
+<span class="w">            </span><span class="kd">const</span><span class="w"> </span><span class="nx">resultArea</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">document</span><span class="p">.</span><span class="nx">getElementById</span><span class="p">(</span><span class="s1">&#39;resultArea&#39;</span><span class="p">);</span>
+
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">dateValue</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nx">alert</span><span class="p">(</span><span class="s2">&quot;날짜를 선택해주세요.&quot;</span><span class="p">);</span>
+<span class="w">                </span><span class="k">return</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+
+<span class="w">            </span><span class="c1">// YYYY-MM-DD 형식을 YYYYMMDD로 변환</span>
+<span class="w">            </span><span class="kd">const</span><span class="w"> </span><span class="nx">formattedDate</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">dateValue</span><span class="p">.</span><span class="nx">replace</span><span class="p">(</span><span class="sr">/-/g</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="p">);</span>
+
+<span class="w">            </span><span class="c1">// 교육청 코드 J10 (경기도), 학교 코드 7530934 (광덕고)</span>
+<span class="w">            </span><span class="kd">const</span><span class="w"> </span><span class="nx">apiUrl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sb">`[https://open.neis.go.kr/hub/mealServiceDietInfo?ATPT_OFCDC_SC_CODE=J10&amp;SD_SCHUL_CODE=7530934&amp;MLSV_YMD=$](https://open.neis.go.kr/hub/mealServiceDietInfo?ATPT_OFCDC_SC_CODE=J10&amp;SD_SCHUL_CODE=7530934&amp;MLSV_YMD=$){formattedDate}`</span><span class="p">;</span>
+
+<span class="w">            </span><span class="nx">resultArea</span><span class="p">.</span><span class="nx">innerHTML</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;&lt;div class=&quot;loading&quot;&gt;급식 정보를 불러오는 중입니다...&lt;/div&gt;&#39;</span><span class="p">;</span>
+
+<span class="w">            </span><span class="nx">fetch</span><span class="p">(</span><span class="nx">apiUrl</span><span class="p">)</span>
+<span class="w">                </span><span class="p">.</span><span class="nx">then</span><span class="p">(</span><span class="nx">response</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nx">response</span><span class="p">.</span><span class="nx">ok</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="k">throw</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="ne">Error</span><span class="p">(</span><span class="s1">&#39;네트워크 응답이 올바르지 않습니다.&#39;</span><span class="p">);</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                    </span><span class="k">return</span><span class="w"> </span><span class="nx">response</span><span class="p">.</span><span class="nx">text</span><span class="p">();</span>
+<span class="w">                </span><span class="p">})</span>
+<span class="w">                </span><span class="p">.</span><span class="nx">then</span><span class="p">(</span><span class="nx">str</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="c1">// XML 파싱</span>
+<span class="w">                    </span><span class="kd">const</span><span class="w"> </span><span class="nx">parser</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="ow">new</span><span class="w"> </span><span class="nx">DOMParser</span><span class="p">();</span>
+<span class="w">                    </span><span class="kd">const</span><span class="w"> </span><span class="nx">xmlDoc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">parser</span><span class="p">.</span><span class="nx">parseFromString</span><span class="p">(</span><span class="nx">str</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;text/xml&quot;</span><span class="p">);</span>
+
+<span class="w">                    </span><span class="kd">const</span><span class="w"> </span><span class="nx">rows</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">xmlDoc</span><span class="p">.</span><span class="nx">getElementsByTagName</span><span class="p">(</span><span class="s2">&quot;row&quot;</span><span class="p">);</span>
+
+<span class="w">                    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">rows</span><span class="p">.</span><span class="nx">length</span><span class="w"> </span><span class="o">===</span><span class="w"> </span><span class="mf">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="nx">resultArea</span><span class="p">.</span><span class="nx">innerHTML</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;&lt;div class=&quot;no-data&quot;&gt;해당 날짜의 급식 정보가 없습니다.&lt;br&gt;(주말 또는 방학일 수 있습니다.)&lt;/div&gt;&#39;</span><span class="p">;</span>
+<span class="w">                        </span><span class="k">return</span><span class="p">;</span>
+<span class="w">                    </span><span class="p">}</span>
+
+<span class="w">                    </span><span class="kd">let</span><span class="w"> </span><span class="nx">htmlContent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="p">;</span>
+
+<span class="w">                    </span><span class="c1">// 조식, 중식, 석식 등 여러 끼니가 있을 수 있으므로 반복문 처리</span>
+<span class="w">                    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nx">rows</span><span class="p">.</span><span class="nx">length</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="kd">const</span><span class="w"> </span><span class="nx">mealName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">rows</span><span class="p">[</span><span class="nx">i</span><span class="p">].</span><span class="nx">getElementsByTagName</span><span class="p">(</span><span class="s2">&quot;MMEAL_SC_NM&quot;</span><span class="p">)[</span><span class="mf">0</span><span class="p">].</span><span class="nx">textContent</span><span class="p">;</span><span class="w"> </span><span class="c1">// 급식 식사명 (중식, 석식 등)</span>
+<span class="w">                        </span><span class="kd">let</span><span class="w"> </span><span class="nx">dishName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">rows</span><span class="p">[</span><span class="nx">i</span><span class="p">].</span><span class="nx">getElementsByTagName</span><span class="p">(</span><span class="s2">&quot;DDISH_NM&quot;</span><span class="p">)[</span><span class="mf">0</span><span class="p">].</span><span class="nx">textContent</span><span class="p">;</span><span class="w"> </span><span class="c1">// 메뉴 정보</span>
+
+<span class="w">                        </span><span class="c1">// API에서 제공하는 &lt;br/&gt; 태그를 웹에서 보기 좋게 처리</span>
+<span class="w">                        </span><span class="c1">// (경우에 따라 알레르기 정보 숫자 등을 정규식으로 제거할 수도 있으나 원본 유지)</span>
+<span class="w">                        </span><span class="nx">dishName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">dishName</span><span class="p">.</span><span class="nx">replace</span><span class="p">(</span><span class="sr">/&lt;br\/&gt;/g</span><span class="p">,</span><span class="w"> </span><span class="s1">&#39;&lt;br&gt;&#39;</span><span class="p">);</span>
+
+<span class="w">                        </span><span class="nx">htmlContent</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="sb">`</span>
+<span class="sb">                            &lt;div style=&quot;margin-bottom: 25px;&quot;&gt;</span>
+<span class="sb">                                &lt;div class=&quot;meal-type&quot;&gt;</span><span class="si">${</span><span class="nx">mealName</span><span class="si">}</span><span class="sb">&lt;/div&gt;</span>
+<span class="sb">                                &lt;div class=&quot;meal-items&quot;&gt;</span><span class="si">${</span><span class="nx">dishName</span><span class="si">}</span><span class="sb">&lt;/div&gt;</span>
+<span class="sb">                            &lt;/div&gt;</span>
+<span class="sb">                        `</span><span class="p">;</span>
+<span class="w">                    </span><span class="p">}</span>
+
+<span class="w">                    </span><span class="nx">resultArea</span><span class="p">.</span><span class="nx">innerHTML</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">htmlContent</span><span class="p">;</span>
+<span class="w">                </span><span class="p">})</span>
+<span class="w">                </span><span class="p">.</span><span class="k">catch</span><span class="p">(</span><span class="nx">error</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="nx">console</span><span class="p">.</span><span class="nx">error</span><span class="p">(</span><span class="s1">&#39;Fetch error:&#39;</span><span class="p">,</span><span class="w"> </span><span class="nx">error</span><span class="p">);</span>
+<span class="w">                    </span><span class="nx">resultArea</span><span class="p">.</span><span class="nx">innerHTML</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;&lt;div class=&quot;error&quot;&gt;정보를 불러오는 데 실패했습니다.&lt;br&gt;잠시 후 다시 시도해주세요.&lt;/div&gt;&#39;</span><span class="p">;</span>
+<span class="w">                </span><span class="p">});</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">&lt;/</span><span class="nt">script</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+</code></pre></div></div>
+
+<hr />
+<blockquote>
+<ul>
+<li>급식판 시뮬레이션 기능, 오늘의 급식 평가 기능, 칼로리 표시 및 탄단지 비율<ul>
+<li>한눈에 알아볼 수 있음 / 따로 이미지를 생성하기 위한 token 혹은 api를 가져와야함</li>
+<li>오늘 급식의 맛에 대한 평가를 바탕으로 다음 급식 선정에 도움을 받을 수 있음 / 사실 없어도 됨</li>
+<li>건강 관리(식단 관리)를 하고 있는 학생에게 적절한 정보 제공 / 없는 듯</li>
+</ul>
+</li>
+<li>탄단지 비율 및 칼로리 반영</li>
+<li>학생을 대상으로 탄단지 비율 및 칼로리 반영 표시 → 학생 개인의 식단관리에 도움이 됨</li>
+</ul>
+</blockquote>
+<p>배포 → <a href="https://dsangmin.github.io/school_lunch/" target="_blank" rel="noopener noreferrer">내가 만든 사이트</a></p>
+<ol>
+<li>상호 피드백</li>
+</ol>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>잘된 점</th>
+<th>날짜별 메뉴와 영양 정보를 한 화면에서 확인할 수 있어 편리함</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>잘된 점</td>
+<td>급식판 형태로 메뉴를 배치해 식단 구성을 쉽게 파악할 수 있음</td>
+</tr>
+<tr>
+<td>개선할 점</td>
+<td>알레르기 번호만으로는 의미를 알기 어려우므로 메뉴를 누르면 식재료 이름이 나오면 좋겠음</td>
+</tr>
+<tr>
+<td>개선할 점</td>
+<td>휴대폰에서도 긴 메뉴명이 잘 보이는지 확인할 필요가 있음</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="7-css">7강. CSS 레이아웃</h2>
+<p>이번 강의에서는 웹페이지에서 요소의 위치와 크기를 배치하는 <strong>CSS 레이아웃</strong>을 배웠다. 요소 자체의 크기와 여백을 정하는 것에서 나아가, 여러 요소를 어떤 순서와 방향으로 놓을지 다루는 수업이었다.</p>
+<h3 id="display">display 속성의 차이</h3>
+<p>display는 요소가 화면에 표시되고 배치되는 방식을 결정한다. 교안에서는 배경색과 테두리를 넣은 예제로 세 가지 방식의 차이를 비교했다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>값</th>
+<th>배치 특징</th>
+<th>크기 지정의 특징</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>block</td>
+<td>일반적인 흐름에서 새 줄에 놓이며, 기본적으로 사용 가능한 너비를 채운다.</td>
+<td>width와 height로 크기를 조절할 수 있다.</td>
+</tr>
+<tr>
+<td>inline</td>
+<td>글자처럼 같은 줄에 이어서 놓인다.</td>
+<td>일반적인 텍스트 인라인 요소에는 width와 height가 적용되지 않는다.</td>
+</tr>
+<tr>
+<td>inline-block</td>
+<td>같은 줄에 놓이면서 하나의 박스처럼 동작한다.</td>
+<td>너비와 높이를 지정할 수 있어 일정한 크기의 링크를 만들기 편하다.</td>
+</tr>
+</tbody>
+</table></div>
+<p>예제에서는 <a> 태그에 display: inline-block을 적용하고 너비, 안쪽 여백, 테두리를 지정해 링크를 버튼처럼 표현했다. 겉모양이 버튼처럼 바뀌어도 해당 요소는 여전히 링크라는 점을 구분할 수 있다.</p>
+<h3 id="flexbox">Flexbox로 여러 요소 배치하기</h3>
+<p>여러 카드를 나란히 배치하려면 카드를 감싼 <strong>부모 요소</strong>에 display: flex를 적용한다. 부모가 flex 컨테이너가 되고, 그 바로 아래 자식 요소들이 flex 항목이 된다. 기본 방향에서는 카드가 가로로 배치된다.</p>
+<div class="code-block-wrap"><button class="copy-code-btn" type="button" aria-label="코드 복사">복사</button><div class="codehilite"><pre><span></span><code>.cards {
+  display: flex;
+  gap: 12px;
+}
+</code></pre></div></div>
+
+<p>자식 카드에만 display: flex를 적용하면 그 카드 내부의 요소 배치에 영향을 주므로, 형제 카드들을 나란히 놓으려는 목적과는 다르다.</p>
+<h3 id="justify-content">justify-content로 공간 조절하기</h3>
+<p>justify-content는 주축 방향으로 항목을 정렬하고 남는 공간을 배분한다. 교안에서 다룬 space-between은 첫 항목과 마지막 항목을 양끝에 놓고, 나머지 공간을 항목 사이에 나눈다.</p>
+<p>강의의 적용 과제는 기존 홈페이지의 메뉴와 카드 영역에 Flexbox를 사용하고, 세 개 이상의 카드를 가로로 배치하는 것이었다. 여기에 카드의 너비, 안쪽 여백, 테두리를 조절해 자신의 콘텐츠를 담도록 구성되어 있었다.</p>
+<hr />
+<h2 id="8-flexbox">8강. Flexbox 심화</h2>
+<p>이번 강의에서는 Flexbox의 기본 사용법에서 더 나아가, <strong>배치 방향·정렬·항목 사이 간격</strong>을 조절하는 방법을 배웠다. 마지막에는 이 속성들을 함께 사용해 프로필 카드를 구성하도록 되어 있었다.</p>
+<h3 id="flex-direction">flex-direction으로 방향 정하기</h3>
+<p>부모 요소에 flex-direction: row를 지정하면 일반적인 가로쓰기 문서에서 항목이 가로로 놓이고, column을 지정하면 세로로 놓인다. 교안에서는 과목 카드의 방향을 바꾸어 비교한 뒤, 메뉴 링크를 위에서 아래로 쌓는 예제로 확장했다.</p>
+<h3 id="justify-content-align-items">justify-content와 align-items 구분하기</h3>
+<p>두 속성은 모두 정렬과 관련되지만 기준으로 삼는 축이 다르다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>속성</th>
+<th>기준</th>
+<th>row일 때</th>
+<th>column일 때</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>justify-content</td>
+<td>주축</td>
+<td>가로 방향 정렬</td>
+<td>세로 방향 정렬</td>
+</tr>
+<tr>
+<td>align-items</td>
+<td>교차축</td>
+<td>세로 방향 정렬</td>
+<td>가로 방향 정렬</td>
+</tr>
+</tbody>
+</table></div>
+<p>위 방향 구분은 교안처럼 일반적인 가로쓰기 문서를 기준으로 한다. 따라서 justify-content를 항상 가로 정렬이라고 외우기보다, flex-direction에 따라 주축이 달라진다고 이해하는 것이 정확하다.</p>
+<p>justify-content의 flex-start, center, flex-end, space-between 값을 바꾸면 항목이 시작점, 가운데, 끝점에 모이거나 양끝으로 퍼진다. 이때 <strong>부모 안에 남는 공간이 있어야 정렬 차이가 잘 보인다.</strong> 교안에서는 자식의 flex: 1을 잠시 제거하고 너비를 지정해 각 값을 비교하도록 했다. 항목이 공간을 이미 모두 차지하면 나눌 여유 공간이 없기 때문이다.</p>
+<p>가운데 정렬 예제에서는 부모의 높이를 지정한 뒤 두 정렬 속성에 모두 center를 적용했다. 높이를 지정하면 세로로 남는 공간이 생겨 가운데 정렬 결과를 확인하기 쉽다.</p>
+<div class="code-block-wrap"><button class="copy-code-btn" type="button" aria-label="코드 복사">복사</button><div class="codehilite"><pre><span></span><code>.frame {
+  display: flex;
+  height: 280px;
+  justify-content: center;
+  align-items: center;
+}
+</code></pre></div></div>
+
+<h3 id="gap">gap과 프로필 카드 구성</h3>
+<p>gap은 항목과 항목 사이의 간격을 정한다. 카드마다 바깥 여백을 따로 넣지 않고 부모에서 간격을 한 번에 관리할 수 있다. 컨테이너 바깥이나 테두리와 항목 사이의 여백을 만드는 속성은 아니라는 점도 구분해야 한다.</p>
+<p>프로필 카드 예제에서는 아바타, 이름·소개 영역, 버튼을 가로로 놓고 세로 가운데를 맞췄다. 소개 영역에는 flex: 1을 적용해 남는 공간을 차지하도록 했다. 확장 과제로는 세로형 프로필 카드로 바꾸거나 팀원 소개 카드로 늘리는 활동이 제시되었다.</p>
+<hr />
+<h2 id="9">9강. 반응형 웹</h2>
+<p>이번 강의에서는 <strong>하나의 HTML 구조를 유지하면서 화면 너비에 따라 CSS를 다르게 적용하는 반응형 웹</strong>을 배웠다. 넓은 화면에서는 메뉴와 카드를 가로로 배치하고, 좁은 화면에서는 세로로 바꾸어 읽기 편한 홈페이지를 만드는 것이 중심 내용이었다.</p>
+<h3 id="_1">미디어 쿼리로 조건에 따라 스타일 적용하기</h3>
+<p>@media는 특정 조건을 만족할 때만 CSS 규칙을 적용하는 문법이다. 교안의 @media (max-width: 600px)는 화면의 표시 영역인 뷰포트 너비가 <strong>600px 이하</strong>일 때 해당 스타일을 적용한다.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>조건</th>
+<th>의미</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>max-width: 600px</td>
+<td>너비가 600px보다 작거나 같을 때</td>
+</tr>
+<tr>
+<td>min-width: 600px</td>
+<td>너비가 600px보다 크거나 같을 때</td>
+</tr>
+</tbody>
+</table></div>
+<p>첫 예제는 너비가 줄어들면 배경색이 바뀌도록 하는 것이었다. 다음 예제에서는 작은 화면에서 제목 글자 크기를 줄여, 조건에 따라 다른 스타일이 적용되는 것을 확인하도록 했다.</p>
+<p>여기서 미디어 쿼리 안의 max-width는 <strong>스타일을 적용할 조건</strong>이다. 특정 요소의 최대 너비를 제한하는 일반 CSS 선언인 max-width: 600px;와 사용 위치와 역할이 다르다.</p>
+<h3 id="flexbox_1">Flexbox와 미디어 쿼리 결합하기</h3>
+<p>기본 스타일에서는 부모에 display: flex를 적용해 카드를 가로로 놓고, 좁은 화면 조건 안에서 flex-direction: column으로 바꾸면 같은 HTML을 세로형으로 보여줄 수 있다.</p>
+<div class="code-block-wrap"><button class="copy-code-btn" type="button" aria-label="코드 복사">복사</button><div class="codehilite"><pre><span></span><code>.cards {
+  display: flex;
+  gap: 20px;
+}
+
+@media (max-width: 600px) {
+  .cards {
+    flex-direction: column;
+  }
+}
+</code></pre></div></div>
+
+<p>메뉴도 같은 원리로 화면 너비에 따라 가로·세로 배치를 바꾼다. 강의에서는 메뉴와 카드의 방향을 바꾸고 작은 화면에서 제목 크기도 줄이도록 했다.</p>
+<h3 id="_2">반응형 홈페이지 확인하기</h3>
+<p>최종 과제는 이전에 만든 홈페이지를 넓은 화면과 좁은 화면에서 모두 읽기 좋게 수정하는 것이었다. 확인할 내용은 다음과 같다.</p>
+<ul>
+<li>하나의 HTML 구조를 사용한다.</li>
+<li>메뉴와 카드의 부모에 Flexbox를 적용한다.</li>
+<li>600px 이하 조건에서 메뉴와 카드를 세로로 배치한다.</li>
+<li>작은 화면에서는 제목 크기를 줄인다.</li>
+<li>넓은 화면과 좁은 화면을 각각 확인한다.</li>
+</ul>
+<p>제출 항목은 CodePen 링크, 넓은 화면과 좁은 화면의 캡처 각 한 장, 학습 기록이었다. 추가 과제로는 900px 기준의 태블릿용 조건을 만들거나 모바일에서 카드의 안쪽 여백을 줄이는 활동이 제시되었다.</p>
+<hr />
+<h2 id="_3">종합 정리</h2>
+<h3 id="_4">배운 점</h3>
+<p>7강부터 9강까지의 내용을 통해 요소의 배치 방식을 정하는 것에서 시작해, 정렬과 간격을 조절하고 화면 크기에 맞게 배치를 바꾸는 과정까지 연결해서 이해했다. block, inline, inline-block의 차이를 익히고, 여러 요소를 함께 배치할 때는 Flexbox를 사용할 수 있다는 점을 배웠다.</p>
+<p>가장 중요한 것은 부모와 자식의 관계를 먼저 파악하는 것이었다. 여러 카드를 나란히 배치하려면 개별 카드가 아니라 카드를 감싼 부모에 display: flex를 적용해야 한다. 이후 flex-direction으로 방향을 정하고, justify-content와 align-items로 각 축의 정렬을 조절하며, gap으로 항목 사이의 간격을 설정할 수 있다.</p>
+<p>정렬 속성의 효과는 남는 공간과도 관련된다는 점을 배웠다. 자식에 flex: 1이 적용되어 공간을 모두 사용하고 있다면 justify-content 값을 바꿔도 차이가 잘 보이지 않을 수 있다. 따라서 예상한 배치가 나오지 않을 때는 속성 이름만 확인하기보다 부모의 크기, 자식의 크기, 배치 방향을 함께 살펴봐야 한다.</p>
+<p>반응형 웹에서는 이 원리를 미디어 쿼리와 연결한다. 하나의 HTML을 유지하면서 특정 너비 이하에서 카드와 메뉴를 세로로 바꾸고 글자 크기를 조절할 수 있다. 반응형 디자인은 화면을 그대로 축소하는 것이 아니라, 화면 크기에 맞게 읽고 사용하기 편한 배치를 선택하는 것이라는 점을 이해했다.</p>
+<h3 id="_5">느낀 점</h3>
+<p>이번 수업을 정리하면서 세 강의가 따로 떨어진 내용이 아니라 하나의 화면을 완성해 가는 과정이라는 생각이 들었다. 처음에는 요소를 가로로 놓는 방법을 익히고, 다음에는 위치와 간격을 조절하며, 마지막에는 화면이 좁아졌을 때도 내용을 읽기 좋게 바꾼다. 각각의 속성을 외우는 것보다 왜 필요한지 연결해서 보니 역할이 더 분명해졌다.</p>
+<p>특히 flex: 1 때문에 정렬 차이가 보이지 않을 수 있다는 설명이 기억에 남는다. 화면이 예상대로 바뀌지 않으면 코드가 틀렸다고 생각하기 쉽지만, 실제로는 다른 속성이나 공간의 크기가 영향을 주고 있을 수도 있다. 앞으로는 여러 값을 한꺼번에 바꾸기보다 한 가지씩 수정하면서 어떤 조건 때문에 결과가 달라지는지 확인하고 싶다.</p>
+<p>또한 컴퓨터에서 보기 좋은 페이지가 휴대폰에서도 편리한 것은 아니라는 점을 느꼈다. 만든 사람의 화면에서만 확인하고 끝내면 실제 사용자가 겪는 불편을 놓칠 수 있다. 다음에는 화면 너비를 직접 줄이고 늘려 보면서 메뉴와 카드가 언제부터 읽기 어려워지는지 확인하고, 그 결과를 기준으로 배치와 간격을 조절해 보고 싶다.</p>
+        </article>
+        <nav class="doc-nav" aria-label="문서 이동">
+          <a class="doc-nav-card prev" href="week-03.html">
+  <span class="doc-nav-dir">← 이전 문서</span>
+  <span class="doc-nav-title">3주차 학습 내용 정리</span>
+</a>
+          <a class="doc-nav-card next" href="week-05.html">
+  <span class="doc-nav-dir">다음 문서 →</span>
+  <span class="doc-nav-title">5주차 학습 내용 정리</span>
+</a>
+        </nav>
+      </div>
+      <aside class="toc-sidebar" aria-label="목차">
+  <div class="toc-title">On This Page</div>
+  <ul class="toc-list"><li class="toc-l2"><a href="#7-css">7강. CSS 레이아웃</a></li><li class="toc-l3"><a href="#display">display 속성의 차이</a></li><li class="toc-l3"><a href="#flexbox">Flexbox로 여러 요소 배치하기</a></li><li class="toc-l3"><a href="#justify-content">justify-content로 공간 조절하기</a></li><li class="toc-l2"><a href="#8-flexbox">8강. Flexbox 심화</a></li><li class="toc-l3"><a href="#flex-direction">flex-direction으로 방향 정하기</a></li><li class="toc-l3"><a href="#justify-content-align-items">justify-content와 align-items 구분하기</a></li><li class="toc-l3"><a href="#gap">gap과 프로필 카드 구성</a></li><li class="toc-l2"><a href="#9">9강. 반응형 웹</a></li><li class="toc-l3"><a href="#_1">미디어 쿼리로 조건에 따라 스타일 적용하기</a></li><li class="toc-l3"><a href="#flexbox_1">Flexbox와 미디어 쿼리 결합하기</a></li><li class="toc-l3"><a href="#_2">반응형 홈페이지 확인하기</a></li><li class="toc-l2"><a href="#_3">종합 정리</a></li><li class="toc-l3"><a href="#_4">배운 점</a></li><li class="toc-l3"><a href="#_5">느낀 점</a></li></ul>
+</aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div>© 2026 광덕고등학교 20708 박상민 · 공동교육과정(로봇 소프트웨어개발) 디지털 포트폴리오</div>
+    <div>Static Site · WebP Optimized · GitHub Pages Ready</div>
+  </div>
+</footer>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>

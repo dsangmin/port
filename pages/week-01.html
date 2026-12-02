@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1주차 학습 내용 정리 | 박상민 포트폴리오</title>
+  <meta name="description" content="브라우저 개발자 도구(F12) DOM 조작, Web IDE(CodePen), Client-Server 웹 구조 및 HTML 기초 태그를 정리했습니다." />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">PS</span>
+      <span>박상민 Portfolio</span>
+    </a>
+    <nav class="nav-links" id="nav-links" aria-label="주요 메뉴">
+      <a href="../index.html#overview">개요</a>
+      <a href="../index.html#projects">핵심 프로젝트</a>
+      <a href="../index.html#gallery">갤러리</a>
+      <a href="../index.html#archive">전체 아카이브</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="테마 전환">🌙</button>
+      <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>
+
+  <section class="doc-hero">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <a href="../index.html">홈</a>
+        <span>/</span>
+        <span>주차별 학습</span>
+        <span>/</span>
+        <span>1주차</span>
+      </nav>
+      <h1 class="doc-title">1주차 학습 내용 정리</h1>
+      <div class="doc-meta">
+        <span class="card-badge" style="margin:0;">1주차</span>
+        <span>예상 읽기 시간 약 2분</span>
+        <span>·</span>
+        <a href="../index.html#archive">← 목록으로 돌아가기</a>
+      </div>
+      <div class="tag-list" style="margin-top:14px; margin-bottom:0;">
+        <span class="tag">HTML</span><span class="tag">DevTools</span><span class="tag">Client-Server</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="doc-layout no-toc">
+      <div>
+        <article class="doc-content">
+          <blockquote>
+<p>개발자 도구를 이용한 요소 이름 변경 (by 개발자모드-F12)a<br />
+</p>
+</blockquote>
+<figure class="doc-figure"><img src="../assets/images/week01-devtools.webp" alt="브라우저 개발자 도구(F12) DOM 요소 수정 실습" class="zoomable" loading="lazy" data-caption="1주차 웹 기초 학습 중 크롬 개발자 도구를 활용해 네이버 메인 페이지의 텍스트 요소를 실시간으로 수정한 결과 화면" /><figcaption>브라우저 개발자 도구(F12) DOM 요소 수정 실습</figcaption></figure>
+
+<p>→ web developer 확장 프로그램으로 웹사이트 구조 보기</p>
+<p>→ web ide 접속 (codepen)</p>
+<blockquote>
+<p>what is ide? (Integrated Development Environment)</p>
+<p>→ 통합 개발 환경<br />
+</p>
+</blockquote>
+<p>→ 웹 프로그래밍 구조</p>
+<ol>
+<li>client vs server<ol>
+<li>client : 웹서비스를 이용하는 사용자</li>
+<li>server : 웹서비스를 제공하는 서비스 제공자</li>
+</ol>
+</li>
+<li>
+<p>frontend : 클라이언트 중심의 개발 (ui/ux)</p>
+<blockquote>
+<p>html : 건물의 골격, 뼈대</p>
+<p>css : 건물의 외관, 디자인, 도색</p>
+<p>javascript : 건물 안에 있는 동적인 요소, 이벤트처리 (ex-엘리베이터, 에스컬레이터)</p>
+<ol start="3">
+<li>backend : 서버 중심의 개발</li>
+<li>풀스택 : frontend + backend 모두 개발</li>
+</ol>
+</blockquote>
+</li>
+</ol>
+<p>서버와 클라이언트 통신 - http</p>
+<blockquote>
+<p>http (Hypertext Transfer Protocol)</p>
+<p>: 하이퍼 텍스트(html)를 빠르게 교환하기 위한 통신 규칙<br />
+</p>
+</blockquote>
+<p>— html 실습 코드 (기본 형태)</p>
+<div class="code-block-wrap"><button class="copy-code-btn" type="button" aria-label="코드 복사">복사</button><div class="codehilite"><pre><span></span><code><span class="cp">&lt;!DOCTYPE html&gt;</span>
+<span class="p">&lt;</span><span class="nt">html</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>중첩 tag<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span> // 페이지 타이틀
+    <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">charset</span><span class="o">=</span><span class="s">&quot;UTF-8&quot;</span><span class="p">&gt;</span> // 페이지 정보
+    <span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">&quot;stylesheet&quot;</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;style.css&quot;</span><span class="p">&gt;</span> //stylesheet 연결
+  <span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
+  <span class="p">&lt;</span><span class="nt">body</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">h1</span><span class="p">&gt;</span>제목입니다.<span class="p">&lt;/</span><span class="nt">h1</span><span class="p">&gt;</span> // h 태그 활용의 예
+    <span class="p">&lt;</span><span class="nt">h2</span><span class="p">&gt;</span>제목입니다.<span class="p">&lt;/</span><span class="nt">h2</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">h3</span><span class="p">&gt;</span>제목입니다.<span class="p">&lt;/</span><span class="nt">h3</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">h4</span><span class="p">&gt;</span>제목입니다.<span class="p">&lt;/</span><span class="nt">h4</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">h5</span><span class="p">&gt;</span>제목입니다.<span class="p">&lt;/</span><span class="nt">h5</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">h6</span><span class="p">&gt;</span>제목입니다.<span class="p">&lt;/</span><span class="nt">h6</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">p</span><span class="p">&gt;</span>문단입니다.<span class="p">&lt;/</span><span class="nt">p</span><span class="p">&gt;</span> // p 태그 활용의 예
+  <span class="p">&lt;/</span><span class="nt">body</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">html</span><span class="p">&gt;</span>
+</code></pre></div></div>
+
+<blockquote>
+<p>h 태그 (<h1~6></h1~6>)</p>
+<p>각 숫자에 따른 레벨의 제목 태그임. </p>
+<p>— (ex: <h1>태그 → 레벨 1의 제목)<br />
+</p>
+</blockquote>
+<hr />
+<p>오늘의 배운 점</p>
+<ol>
+<li>
+<p>웹페이지의 구조와 웹의 구조 </p>
+<blockquote>
+<p>클라이언트 - 통신(http) - 서버</p>
+<p>html (뼈대, 구조) ← css(디자인, 외관) + javascript(동적 요소)</p>
+<ol start="2">
+<li>web에서 활용 가능한 ide(codepen) 사용법</li>
+</ol>
+</blockquote>
+</li>
+</ol>
+<p>앞으로의 소감 </p>
+<blockquote>
+<p>첫 날이라 가벼운 내용을 다뤄 편하게 수업 들을 수 있었던 것 같습니다. 앞으로 수업 중 어떤 내용을 배울 지 더욱 기대되며, 최선의 태도로 수업에 참여하겠습니다. 감사합니다.<br />
+</p>
+</blockquote>
+        </article>
+        <nav class="doc-nav" aria-label="문서 이동">
+          <a class="doc-nav-card prev" href="practice-02-travel.html">
+  <span class="doc-nav-dir">← 이전 문서</span>
+  <span class="doc-nav-title">2. 여행계획짜기</span>
+</a>
+          <a class="doc-nav-card next" href="week-02.html">
+  <span class="doc-nav-dir">다음 문서 →</span>
+  <span class="doc-nav-title">2주차 학습 내용 정리</span>
+</a>
+        </nav>
+      </div>
+      
+    </div>
+  </main>
+
+  <footer class="site-footer">
+  <div class="container footer-inner">
+    <div>© 2026 광덕고등학교 20708 박상민 · 공동교육과정(로봇 소프트웨어개발) 디지털 포트폴리오</div>
+    <div>Static Site · WebP Optimized · GitHub Pages Ready</div>
+  </div>
+</footer>
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
